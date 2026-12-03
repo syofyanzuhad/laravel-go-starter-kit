@@ -13,6 +13,7 @@ import (
 	"app/database/migrations"
 	"app/database/schema"
 	"app/database/seeders"
+	"app/handlers/metrics"
 	"app/jobs"
 	"app/listeners"
 	"app/models"
@@ -30,6 +31,7 @@ func Options() laravel.Options {
 			Health:   "/up",
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
+			m.Global.Append(metrics.Middleware{})
 			m.Web.Append(auth.Session[models.User]{})
 
 			m.Web.Append(inertia.Middleware{
@@ -55,7 +57,8 @@ func Options() laravel.Options {
 
 func share(r *web.Request) (inertia.Props, error) {
 	return inertia.Props{
-		"name":   config.From(r).App.Name,
-		"status": r.Session().Get("status"),
+		"name":    config.From(r).App.Name,
+		"status":  r.Session().Get("status"),
+		"metrics": metrics.QuickSnapshot(r),
 	}, nil
 }

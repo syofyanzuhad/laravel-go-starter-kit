@@ -1,4 +1,6 @@
 // Laravel Cloud welcome screen. Replace it with the app's own home page.
+import ResourceDashboard from '../components/ResourceDashboard';
+
 interface Props {
     laravelVersion: string;
 }
@@ -50,6 +52,7 @@ export default function Welcome({ laravelVersion }: Props) {
                     </div>
                 </main>
             </div>
+            <ResourceDashboard />
         </div>
     );
 }
